@@ -21,29 +21,113 @@
         <div class="mapa-asientos">
             <div class="fila">
                 <span class="letra-fila">A</span>
-                <div class="asiento" data-id="1">1</div>
-                <div class="asiento" data-id="2">2</div>
-                <div class="asiento ocupado">3</div>
-                <div class="asiento" data-id="4">4</div>
+                <button class="asiento" type="button" data-id="1">1</button>
+                <button class="asiento" type="button" data-id="2">2</button>
+                <button class="asiento ocupado" type="button" disabled>3</button>
+                <button class="asiento" type="button" data-id="4">4</button>
             </div>
             <div class="fila">
                 <span class="letra-fila">B</span>
-                <div class="asiento" data-id="5">1</div>
-                <div class="asiento seleccionado" data-id="6">2</div>
-                <div class="asiento seleccionado" data-id="7">3</div>
-                <div class="asiento" data-id="8">4</div>
+                <button class="asiento" type="button" data-id="5">1</button>
+                <button class="asiento" type="button" data-id="6">2</button>
+                <button class="asiento" type="button" data-id="7">3</button>
+                <button class="asiento" type="button" data-id="8">4</button>
             </div>
         </div>
 
         <div class="leyenda">
-            <span class="leyenda-item"><span class="muestra libre"></span> Disponible</span>
-            <span class="leyenda-item"><span class="muestra选 elegido"></span> Seleccionado</span>
-            <span class="leyenda-item"><span class="muestra lock"></span> Ocupado</span>
+            <span class="leyenda-item"><span class="muestra libre" aria-hidden="true"></span> Disponible</span>
+            <span class="leyenda-item"><span class="muestra elegido" aria-hidden="true"></span> Seleccionado</span>
+            <span class="leyenda-item"><span class="muestra lock" aria-hidden="true"></span> Ocupado</span>
         </div>
 
         <div class="asientos-footer">
-            <a href="pago.html" class="btn-submit">Continuar al Pago</a>
+            <button id="proceed-btn" class="btn-submit" type="button" disabled>Continuar al Pago</button>
         </div>
     </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const proceedBtn = document.getElementById('proceed-btn');
+        const email = localStorage.getItem('emailUsuario');
+        if (!email) {
+            alert('Debes iniciar sesión para seleccionar asientos.');
+            window.location.href = 'login.html';
+            return;
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const id_funcion = params.get('id_funcion');
+        if (!id_funcion) {
+            alert('Función no especificada.');
+            window.location.href = 'index.html';
+            return;
+        }
+
+        const allSeats = Array.from(document.querySelectorAll('.asiento'));
+
+        const updateProceedState = () => {
+            if (!proceedBtn) return;
+            const selectedCount = document.querySelectorAll('.asiento.seleccionado').length;
+            proceedBtn.disabled = selectedCount === 0;
+            proceedBtn.classList.toggle('pulse-enabled', selectedCount > 0);
+        };
+
+        const setupSeat = (seatEl) => {
+            seatEl.style.transition = 'transform 0.12s ease, box-shadow 0.12s ease';
+            seatEl.addEventListener('click', () => {
+                if (seatEl.classList.contains('ocupado')) return;
+                seatEl.classList.toggle('seleccionado');
+                seatEl.classList.add('clicked');
+                setTimeout(() => seatEl.classList.remove('clicked'), 220);
+                updateProceedState();
+            });
+            seatEl.addEventListener('mouseenter', () => {
+                if (!seatEl.classList.contains('ocupado')) seatEl.classList.add('hover');
+            });
+            seatEl.addEventListener('mouseleave', () => {
+                seatEl.classList.remove('hover');
+            });
+        };
+
+        allSeats.forEach(setupSeat);
+
+        try {
+            const resp = await fetch(`http://localhost:3000/api/asientos-ocupados/${id_funcion}`);
+            const data = await resp.json();
+            const ocupados = (data && data.ocupados) ? data.ocupados : [];
+
+            document.querySelectorAll('.fila').forEach((filaEl) => {
+                const letra = filaEl.querySelector('.letra-fila')?.textContent.trim();
+                filaEl.querySelectorAll('.asiento').forEach((seatEl) => {
+                    const seatNum = seatEl.textContent.trim();
+                    if (ocupados.some(s => s.fila === letra && String(s.numero) === seatNum)) {
+                        seatEl.classList.add('ocupado');
+                        seatEl.disabled = true;
+                    }
+                });
+            });
+        } catch (err) {
+            console.error('No se pudieron cargar los asientos ocupados:', err);
+        }
+
+        updateProceedState();
+
+        proceedBtn?.addEventListener('click', () => {
+            const selected = Array.from(document.querySelectorAll('.asiento.seleccionado')).map(el => {
+                const row = el.closest('.fila').querySelector('.letra-fila').textContent.trim();
+                return row + el.textContent.trim();
+            });
+
+            if (selected.length === 0) {
+                alert('Por favor selecciona al menos un asiento.');
+                return;
+            }
+
+            sessionStorage.setItem('selectedSeats', JSON.stringify(selected));
+            sessionStorage.setItem('id_funcion', id_funcion);
+            window.location.href = 'pago.html';
+        });
+    });
+    </script>
 </body>
 </html>

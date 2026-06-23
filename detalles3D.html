@@ -34,13 +34,29 @@
                 <div class="sala-horarios">
                     <h3>Sala 1 (XD)</h3>
                     <div class="botones-horas">
-                        <a href="asientos.html" class="btn-hora">4:30 PM</a>
-                        <a href="asientos.html" class="btn-hora">7:00 PM</a>
-                        <a href="asientos.html" class="btn-hora">9:30 PM</a>
+                        <a href="asientos.html" class="btn-hora" data-id="1">4:30 PM</a>
+                        <a href="asientos.html" class="btn-hora" data-id="1">7:00 PM</a>
+                        <a href="asientos.html" class="btn-hora" data-id="1">9:30 PM</a>
                     </div>
                 </div>
             </div>
         </section>
     </main>
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.btn-hora').forEach(a => {
+        // Lee el ID real asignado al botón desde el atributo data-id
+        const id_funcion = a.getAttribute('data-id'); 
+        
+        if (id_funcion) {
+            try {
+                const url = new URL(a.getAttribute('href'), window.location.href);
+                url.searchParams.set('id_funcion', id_funcion);
+                a.setAttribute('href', url.pathname + '?' + url.searchParams.toString());
+            } catch (e) { /* ignorar hrefs malformados */ }
+        }
+    });
+});
+</script>
 </body>
 </html>

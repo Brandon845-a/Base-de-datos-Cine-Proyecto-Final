@@ -95,10 +95,11 @@
             <table class="data-table">
                 <thead>
                     <tr>
+                        <th>Reserva</th>
                         <th>Película</th>
                         <th>Cine / Sala</th>
                         <th>Fecha / Hora</th>
-                        <th>Estado</th>
+                        <th>Asientos</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -162,6 +163,54 @@
                 localStorage.removeItem('nombreUsuario');
                 window.location.href = 'index.html';
             });
+        }
+
+        // Cargar reservas y promociones del usuario
+        const email = localStorage.getItem('emailUsuario');
+        if (email) {
+            const tables = document.querySelectorAll('.profile-data-box .data-table tbody');
+            const reservasTbody = tables[0];
+            const promosTbody = tables[1];
+
+            fetch(`http://localhost:3000/api/mis-reservas?email=${encodeURIComponent(email)}`)
+                .then(r => r.json())
+                .then(data => {
+                    if (data && data.reservas) {
+                        reservasTbody.innerHTML = '';
+                        if (data.reservas.length === 0) {
+                            reservasTbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#aaa;">No tienes reservas confirmadas.</td></tr>';
+                            return;
+                        }
+                        data.reservas.forEach(rsv => {
+                            const tr = document.createElement('tr');
+                            tr.innerHTML = `
+                                <td>#${rsv.id_reserva}</td>
+                                <td>${rsv.pelicula.titulo}</td>
+                                <td>${rsv.cine.nombre}<br><small style="color:#aaa">${rsv.sala.nombre}</small></td>
+                                <td>${rsv.funcion.fecha} ${rsv.funcion.hora}</td>
+                                <td>${rsv.asientos.length ? rsv.asientos.join(', ') : 'Ninguno'}</td>
+                            `;
+                            reservasTbody.appendChild(tr);
+                        });
+                    }
+                }).catch(err => console.error('Error cargando reservas:', err));
+
+            fetch(`http://localhost:3000/api/promociones-usuario?email=${encodeURIComponent(email)}`)
+                .then(r => r.json())
+                .then(data => {
+                    if (data && data.promociones) {
+                        promosTbody.innerHTML = '';
+                        data.promociones.forEach(p => {
+                            const tr = document.createElement('tr');
+                            tr.innerHTML = `
+                                <td>${p.nombre}</td>
+                                <td>${p.descripcion}</td>
+                                <td>${p.descuento}</td>
+                            `;
+                            promosTbody.appendChild(tr);
+                        });
+                    }
+                }).catch(err => console.error('Error cargando promociones:', err));
         }
     });
     </script>

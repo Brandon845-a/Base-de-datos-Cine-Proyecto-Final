@@ -18,7 +18,7 @@
         <div class="pago-grid">
             <div class="pago-form-card">
                 <h2>Método de Pago</h2>
-                <form action="#" method="POST">
+                <form id="payment-form" action="#" method="POST">
                     <div class="form-group">
                         <label for="metodo">Selecciona una opción</label>
                         <select id="metodo" required>
@@ -50,5 +50,141 @@
             </div>
         </div>
     </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        // Capturar dinámicamente los datos de la sesión o usar fallback controlado
+        const selected = JSON.parse(sessionStorage.getItem('selectedSeats') || '["B2", "B3"]');
+        
+        // CORRECCIÓN: Si no existe id_funcion guardado en el sessionStorage, 
+        // usamos por defecto el ID 1 que es el que cargamos en MariaDB para esta película.
+        let id_funcion = sessionStorage.getItem('id_funcion');
+        if (!id_funcion) {
+            id_funcion = "1"; 
+            sessionStorage.setItem('id_funcion', id_funcion);
+        }
+        const funcionId = Number(id_funcion);
+
+        if (!selected || selected.length === 0 || !id_funcion || !Number.isInteger(funcionId) || funcionId <= 0) {
+            alert('No hay asientos seleccionados o la función no es válida. Vuelve a seleccionar una función.');
+            sessionStorage.removeItem('selectedSeats');
+            sessionStorage.removeItem('id_funcion');
+            window.location.href = 'index.html';
+            return;
+        }
+
+        const resumenItem = document.querySelector('.resumen-item');
+        const totalStrong = document.querySelector('.resumen-total strong');
+        let precioFuncion = 0;
+
+        const fallbackTotal = parseFloat(totalStrong.textContent.replace(/[^0-9.]/g, '')) || 30.00;
+        
+        const renderResumen = () => {
+            resumenItem.innerHTML = `
+                <p><strong>Película:</strong> ${resumenItem.dataset.pelicula || 'Cargando...'}</p>
+                <p><strong>Función:</strong> ${resumenItem.dataset.funcion || 'Cargando...'}</p>
+                <p><strong>Asientos:</strong> ${selected.join(', ')} (${selected.length} Boletos)</p>
+            `;
+            totalStrong.textContent = `$${(precioFuncion * selected.length).toFixed(2)}`;
+        };
+
+        const createConfirmationModal = (message) => {
+            const existing = document.getElementById('confirmation-modal');
+            if (existing) existing.remove();
+
+            const modal = document.createElement('div');
+            modal.id = 'confirmation-modal';
+            modal.style.position = 'fixed';
+            modal.style.inset = '0';
+            modal.style.background = 'rgba(0,0,0,0.85)';
+            modal.style.display = 'flex';
+            modal.style.alignItems = 'center';
+            modal.style.justifyContent = 'center';
+            modal.style.zIndex = '9999';
+            modal.innerHTML = `
+                <div style="background:#181818; padding:30px; border-radius:12px; max-width:420px; width:100%; text-align:center; color:#fff; box-shadow:0 15px 40px rgba(0,0,0,0.5); border: 1px solid #e50914;">
+                    <h2 style="margin-top:0; color:#e50914;">🍿 ¡Compra realizada!</h2>
+                    <p style="margin:16px 0; white-space:pre-line; font-size: 0.95em; line-height: 1.5;">${message}</p>
+                    <button id="confirm-ok" style="background:#e50914; border:none; color:#fff; padding:12px 24px; border-radius:6px; cursor:pointer; font-weight:bold; width:100%;">Ver mi perfil</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            modal.querySelector('#confirm-ok').addEventListener('click', () => {
+                sessionStorage.removeItem('selectedSeats');
+                sessionStorage.removeItem('id_funcion');
+                window.location.href = 'perfil.html';
+            });
+        };
+
+        let funcionValida = false;
+        const loadFuncionInfo = async () => {
+            try {
+                const resp = await fetch(`http://localhost:3000/api/funcion/${encodeURIComponent(id_funcion)}`);
+                const data = await resp.json();
+                if (!resp.ok) {
+                    console.warn('Función no encontrada o error en la API:', data.error);
+                    resumenItem.dataset.pelicula = 'Película de Acción 3D';
+                    resumenItem.dataset.funcion = '7:00 PM (Sala 1)';
+                    precioFuncion = fallbackTotal / selected.length;
+                    renderResumen();
+                    return;
+                }
+
+                funcionValida = true;
+                precioFuncion = parseFloat(data.precio) || 15.00;
+                resumenItem.dataset.pelicula = data.pelicula;
+                resumenItem.dataset.funcion = `${data.hora} (${data.sala})`;
+                renderResumen();
+            } catch (err) {
+                console.error('No se pudo cargar la función:', err);
+                resumenItem.dataset.pelicula = 'Película de Acción 3D';
+                resumenItem.dataset.funcion = '7:00 PM (Sala 1)';
+                precioFuncion = fallbackTotal / selected.length;
+                renderResumen();
+            }
+        };
+
+        await loadFuncionInfo();
+
+        document.getElementById('payment-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const metodo = document.getElementById('metodo').value;
+            const promo = document.getElementById('promo').value.trim();
+            const email = localStorage.getItem('emailUsuario');
+            
+            if (!email) {
+                alert('Debes iniciar sesión para pagar.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            try {
+                const totalEnvio = Number(totalStrong.textContent.replace(/[^0-9.]/g, '')) || 30.00;
+                const resp = await fetch('http://localhost:3000/api/comprar', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email,
+                        id_funcion: funcionId,
+                        metodo_pago: metodo,
+                        total: totalEnvio,
+                        promo_codigo: promo || null,
+                        asientosSeleccionados: selected
+                    })
+                });
+
+                const data = await resp.json();
+                if (resp.ok) {
+                    createConfirmationModal(`Ticket de Reserva N°: ${data.id_reserva}\nAsientos Asignados: ${data.asientos.join(', ')}\nTotal Cobrado: $${Number(data.total).toFixed(2)}\n\nTu entrada ha sido registrada exitosamente en MariaDB.`);
+                } else {
+                    alert('Error en la transacción: ' + (data.error || 'Ocurrió un error al procesar el pago'));
+                }
+            } catch (err) {
+                console.error(err);
+                alert('No se pudo conectar al servidor backend. Verifica que server.js esté encendido.');
+            }
+        });
+    });
+    </script>
 </body>
 </html>

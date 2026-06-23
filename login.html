@@ -53,6 +53,7 @@
             if (respuesta.ok) {
                 // GUARDAR EL NOMBRE EN LA MEMORIA DEL NAVEGADOR
                 localStorage.setItem('nombreUsuario', datos.nombreUsuario);
+                localStorage.setItem('emailUsuario', email);
                 
                 alert('¡Bienvenido de nuevo, ' + datos.nombreUsuario + '!');
                 window.location.href = 'index.html'; // Te manda a la cartelera principal
