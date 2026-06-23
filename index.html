@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineCerca - Cartelera</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo"><span>🍿</span>CineCerca</a>
+        
+        <nav id="navbar-links">
+            <a href="index.html" class="nav-link">Cartelera</a>
+            <a href="perfil.html" class="nav-link" id="perfil-nav" style="display: none;">Mi Perfil</a>
+            
+            <a href="login.html" class="nav-link" id="login-nav">Iniciar Sesión</a>
+            <a href="registro.html" class="btn-registro" id="registro-nav">Registrarse</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="cartelera-container">
+
+            <article class="pelicula-card">
+                <div class="poster-container">
+                    <span class="tag tag-estreno">Estreno</span>
+                    <img src="callao.png" alt="Película de Acción 3D" class="poster-img">
+                </div>
+                <div class="pelicula-info">
+                    <h2 class="pelicula-titulo">Película de Acción 3D</h2>
+                    <p class="pelicula-detalles">Acción | 120 min</p>
+                    <a href="detalles3D.html" class="btn-comprar">Comprar Entrada</a>
+                </div>
+            </article>
+
+            <article class="pelicula-card">
+                <div class="poster-container">
+                    <span class="tag tag-sub">Subtitulada</span>
+                    <img src="interestelar.png" alt="Aventura en el Espacio" class="poster-img">
+                </div>
+                <div class="pelicula-info">
+                    <h2 class="pelicula-titulo">Aventura en el Espacio</h2>
+                    <p class="pelicula-detalles">Ciencia Ficción | 145 min</p>
+                    <a href="detallesEspacio.html" class="btn-comprar">Comprar Entrada</a>
+                </div>
+            </article>
+
+            <article class="pelicula-card">
+                <div class="poster-container">
+                    <img src="basura.png" alt="Comedia Familiar" class="poster-img">
+                </div>
+                <div class="pelicula-info">
+                    <h2 class="pelicula-titulo">Comedia Familiar</h2>
+                    <p class="pelicula-detalles">Animación / Comedia | 95 min</p>
+                    <a href="detallesComedia.html" class="btn-comprar" style="display:block; width:100%; box-sizing:border-box; text-align:center;">Comprar Entrada</a>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const nombreGuardado = localStorage.getItem('nombreUsuario');
+        const navbar = document.getElementById('navbar-links');
+        const loginLink = document.getElementById('login-nav');
+        const registroNav = document.getElementById('registro-nav');
+        const perfilNav = document.getElementById('perfil-nav');
+
+        // Si existe un usuario con sesión activa en este navegador...
+        if (nombreGuardado && navbar) {
+            
+            // 1. Removemos los accesos de ingreso tradicionales de golpe
+            if (loginLink) loginLink.remove();
+            if (registroNav) registroNav.remove();
+
+            // 2. Hacemos visible el botón oculto de Mi Perfil
+            if (perfilNav) {
+                perfilNav.style.display = 'inline-block';
+            }
+
+            // 3. Insertamos el saludo personalizado del usuario UNA SOLA VEZ
+            navbar.innerHTML += `
+                <span class="user-greeting" style="color: #e50914; font-weight: bold; margin-left: 15px;">
+                    👤 Hola, ${nombreGuardado}
+                </span>
+                <a href="#" id="logout-btn" class="nav-link" style="margin-left: 10px; font-size: 0.9em; opacity: 0.7;">
+                    (Salir)
+                </a>
+            `;
+
+            // 4. Configurar el evento del botón de cerrar sesión
+            document.getElementById('logout-btn').addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.removeItem('nombreUsuario'); // Limpiar sesión de memoria
+                window.location.reload(); // Recargar la página
+            });
+        }
+    });
+    </script>
+</body>
+</html>

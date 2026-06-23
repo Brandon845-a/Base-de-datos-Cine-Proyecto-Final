@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineCerca - Finalizar Compra</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo"><span>🍿</span>CineCerca</a>
+        <nav>
+            <a href="index.html" class="nav-link">Abandonar</a>
+        </nav>
+    </header>
+
+    <main class="pago-main">
+        <div class="pago-grid">
+            <div class="pago-form-card">
+                <h2>Método de Pago</h2>
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <label for="metodo">Selecciona una opción</label>
+                        <select id="metodo" required>
+                            <option value="tarjeta">Tarjeta de Crédito / Débito</option>
+                            <option value="paypal">PayPal</option>
+                            <option value="efectivo">Pago en Efectivo (Taquilla)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="promo">Código de Promoción</label>
+                        <input type="text" id="promo" placeholder="Ej: CINE2X1">
+                    </div>
+                    <button type="submit" class="btn-submit">Confirmar y Pagar</button>
+                </form>
+            </div>
+
+            <div class="resumen-card">
+                <h2>Resumen</h2>
+                <div class="resumen-item">
+                    <p><strong>Película:</strong> Película de Acción 3D</p>
+                    <p><strong>Función:</strong> 7:00 PM (Sala 1)</p>
+                    <p><strong>Asientos:</strong> B2, B3 (2 Boletos)</p>
+                </div>
+                <hr>
+                <div class="resumen-total">
+                    <span>Total a pagar:</span>
+                    <strong>$30.00</strong>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

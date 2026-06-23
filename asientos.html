@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineCerca - Selección de Asientos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo"><span>🍿</span>CineCerca</a>
+        <nav>
+            <a href="index.html" class="nav-link">Cancelar</a>
+        </nav>
+    </header>
+
+    <main class="asientos-main">
+        <h2>Selecciona tus asientos</h2>
+        <div class="pantalla">PANTALLA</div>
+
+        <div class="mapa-asientos">
+            <div class="fila">
+                <span class="letra-fila">A</span>
+                <div class="asiento" data-id="1">1</div>
+                <div class="asiento" data-id="2">2</div>
+                <div class="asiento ocupado">3</div>
+                <div class="asiento" data-id="4">4</div>
+            </div>
+            <div class="fila">
+                <span class="letra-fila">B</span>
+                <div class="asiento" data-id="5">1</div>
+                <div class="asiento seleccionado" data-id="6">2</div>
+                <div class="asiento seleccionado" data-id="7">3</div>
+                <div class="asiento" data-id="8">4</div>
+            </div>
+        </div>
+
+        <div class="leyenda">
+            <span class="leyenda-item"><span class="muestra libre"></span> Disponible</span>
+            <span class="leyenda-item"><span class="muestra选 elegido"></span> Seleccionado</span>
+            <span class="leyenda-item"><span class="muestra lock"></span> Ocupado</span>
+        </div>
+
+        <div class="asientos-footer">
+            <a href="pago.html" class="btn-submit">Continuar al Pago</a>
+        </div>
+    </main>
+</body>
+</html>

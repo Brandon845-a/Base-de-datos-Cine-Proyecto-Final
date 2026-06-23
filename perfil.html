@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineCerca - Mi Perfil</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilos específicos para la vista de perfil */
+        .profile-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+        .profile-card, .profile-data-box {
+            background-color: #181818;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .profile-card {
+            text-align: center;
+            height: fit-content;
+        }
+        .profile-avatar {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+        .profile-card h3 {
+            color: #fff;
+            margin-bottom: 5px;
+        }
+        .profile-card p {
+            color: #aaa;
+            font-size: 0.9em;
+        }
+        .section-title {
+            color: #e50914;
+            border-bottom: 2px solid #333;
+            padding-bottom: 8px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+        .data-table th, .data-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+        .data-table th {
+            background-color: #222;
+            color: #aaa;
+            font-size: 0.9em;
+        }
+        .tag-status {
+            background-color: #2e7d32;
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo"><span>🍿</span>CineCerca</a>
+        <nav id="navbar-links">
+            <a href="index.html" class="nav-link">Cartelera</a>
+            <a href="login.html" class="nav-link" id="login-nav">Iniciar Sesión</a>
+            <a href="registro.html" class="btn-registro" id="registro-nav">Registrarse</a>
+            
+        </nav>
+    </header>
+
+    <main class="profile-container">
+        <aside class="profile-card">
+            <div class="profile-avatar">👤</div>
+            <h3 id="user-profile-name">Cargando...</h3>
+            <p id="user-profile-role">Cliente Miembro</p>
+            <p style="margin-top: 15px; font-size: 0.8em; color: #666;">Cuenta vinculada correctamente a MariaDB</p>
+        </aside>
+
+        <section class="profile-data-box">
+            
+            <h2 class="section-title">🎬 Mis Próximas Funciones / Reservas</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Película</th>
+                        <th>Cine / Sala</th>
+                        <th>Fecha / Hora</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                </tbody>
+            </table>
+
+            <h2 class="section-title">🎁 Cupones y Promociones Exclusivas</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Beneficio</th>
+                        <th>Descripción</th>
+                        <th>Descuento</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+    </main>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const nombreGuardado = localStorage.getItem('nombreUsuario');
+        const navbar = document.getElementById('navbar-links');
+        const loginLink = document.getElementById('login-nav');
+        const registroNav = document.getElementById('registro-nav');
+        const profileNameText = document.getElementById('user-profile-name');
+
+        // Segurizar la página: Si no hay nadie logueado, lo saca al login
+        if (!nombreGuardado) {
+            alert('Por favor, inicia sesión para ver tu perfil.');
+            window.location.href = 'login.html';
+            return;
+        }
+
+        // Colocar el nombre del usuario en la tarjeta de perfil
+        profileNameText.textContent = nombreGuardado;
+
+        // Modificar la barra de navegación para mostrar su sesión
+        if (navbar) {
+            if (loginLink) loginLink.remove();
+            if (registroNav) registroNav.remove();
+
+            navbar.innerHTML += `
+                <span class="user-greeting" style="color: #e50914; font-weight: bold; margin-left: 15px;">
+                    👤 Hola, ${nombreGuardado}
+                </span>
+                <a href="#" id="logout-btn" class="nav-link" style="margin-left: 10px; font-size: 0.9em; opacity: 0.7;">
+                    (Salir)
+                </a>
+            `;
+
+            document.getElementById('logout-btn').addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.removeItem('nombreUsuario');
+                window.location.href = 'index.html';
+            });
+        }
+    });
+    </script>
+</body>
+</html>
