@@ -67,6 +67,47 @@
             border-radius: 4px;
             font-size: 0.8em;
         }
+
+        /* --- NUEVOS ESTILOS AGREGADOS PARA EL MÓDULO 4 --- */
+        .fidelizacion-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .club-card {
+            background: linear-gradient(135deg, #d4af37, #aa7c11);
+            padding: 20px;
+            border-radius: 8px;
+            color: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 140px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .monedero-card {
+            background: #111;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #282828;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 140px;
+        }
+        .btn-recarga {
+            background: #222;
+            color: #fff;
+            border: 1px solid #444;
+            padding: 6px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85em;
+            width: 100%;
+            transition: 0.3s;
+        }
+        .btn-recarga:hover { background: #333; }
     </style>
 </head>
 <body>
@@ -75,9 +116,8 @@
         <a href="index.html" class="logo"><span>🍿</span>CineCerca</a>
         <nav id="navbar-links">
             <a href="index.html" class="nav-link">Cartelera</a>
-            <a href="login.html" class="nav-link" id="login-nav">Iniciar Sesión</a>
-            <a href="registro.html" class="btn-registro" id="registro-nav">Registrarse</a>
-            
+            <a href="dulceria.html" class="nav-link">Dulcería</a>
+            <a href="perfil.html" class="nav-link active">Mi Perfil</a>
         </nav>
     </header>
 
@@ -85,12 +125,32 @@
         <aside class="profile-card">
             <div class="profile-avatar">👤</div>
             <h3 id="user-profile-name">Cargando...</h3>
-            <p id="user-profile-role">Cliente Miembro</p>
+            <p id="user-profile-role">Cliente Miembro Oro</p>
             <p style="margin-top: 15px; font-size: 0.8em; color: #666;">Cuenta vinculada correctamente a MariaDB</p>
         </aside>
 
         <section class="profile-data-box">
             
+            <div class="fidelizacion-grid">
+                <div class="club-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: bold; font-size: 1.1em; letter-spacing: 0.5px;">CLUB CINECERCA</span>
+                        <span style="background: #000; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.75em; font-weight: bold;">ORO</span>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.75em; display: block; text-transform: uppercase; opacity: 0.8;">Puntos Disponibles</span>
+                        <span style="font-size: 1.6em; font-weight: bold;">150 <span style="font-size: 0.6em;">pts</span></span>
+                    </div>
+                </div>
+
+                <div class="monedero-card">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: #e50914; font-weight: bold; font-size: 0.9em;">💳 Monedero Digital</span>
+                        <span style="font-size: 1.2em; font-weight: bold; color: #2ecc71;">S/. 50.00</span>
+                    </div>
+                    <button class="btn-recarga">➕ Recargar Saldo</button>
+                </div>
+            </div>
             <h2 class="section-title">🎬 Mis Próximas Funciones / Reservas</h2>
             <table class="data-table">
                 <thead>
@@ -103,8 +163,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    
-                </tbody>
+                    </tbody>
             </table>
 
             <h2 class="section-title">🎁 Cupones y Promociones Exclusivas</h2>
@@ -117,102 +176,143 @@
                     </tr>
                 </thead>
                 <tbody>
+                    </tbody>
+            </table>
+
+            <h2 class="section-title">📜 Historial de Puntos Club</h2>
+            <table class="data-table">
+                <thead>
                     <tr>
-                        
+                        <th>Fecha</th>
+                        <th>Detalle de Operación</th>
+                        <th style="text-align: right;">Puntos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid #222;">
+                        <td style="color: #aaa;">24/06/2026</td>
+                        <td>Bono por Compra Boletos (Función Acción)</td>
+                        <td style="text-align: right; color: #2ecc71; font-weight: bold;">+100</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #222;">
+                        <td style="color: #aaa;">15/06/2026</td>
+                        <td>Canje de Promoción (Palomitas Grandes)</td>
+                        <td style="text-align: right; color: #e74c3c; font-weight: bold;">-50</td>
                     </tr>
                 </tbody>
             </table>
-
-        </section>
+            </section>
     </main>
 
     <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const nombreGuardado = localStorage.getItem('nombreUsuario');
-        const navbar = document.getElementById('navbar-links');
+document.addEventListener('DOMContentLoaded', () => {
+    const nombreGuardado = localStorage.getItem('nombreUsuario');
+    const email = localStorage.getItem('emailUsuario');
+    const navbar = document.getElementById('navbar-links');
+    const profileNameText = document.getElementById('user-profile-name');
+
+    if (!nombreGuardado || !email) {
+        alert('Por favor, inicia sesión para ver tu perfil.');
+        window.location.href = 'login.html';
+        return;
+    }
+
+    profileNameText.textContent = nombreGuardado;
+
+    // Control de la barra de navegación (Navbar)
+    if (navbar) {
         const loginLink = document.getElementById('login-nav');
         const registroNav = document.getElementById('registro-nav');
-        const profileNameText = document.getElementById('user-profile-name');
+        if (loginLink) loginLink.remove();
+        if (registroNav) registroNav.remove();
 
-        // Segurizar la página: Si no hay nadie logueado, lo saca al login
-        if (!nombreGuardado) {
-            alert('Por favor, inicia sesión para ver tu perfil.');
-            window.location.href = 'login.html';
-            return;
-        }
+        navbar.innerHTML += `
+            <span class="user-greeting" style="color: #e50914; font-weight: bold; margin-left: 15px;">
+                👤 Hola, ${nombreGuardado}
+            </span>
+            <a href="#" id="logout-btn" class="nav-link" style="margin-left: 10px; font-size: 0.9em; opacity: 0.7;">
+                (Salir)
+            </a>
+        `;
 
-        // Colocar el nombre del usuario en la tarjeta de perfil
-        profileNameText.textContent = nombreGuardado;
+        document.getElementById('logout-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.removeItem('nombreUsuario');
+            localStorage.removeItem('emailUsuario');
+            window.location.href = 'index.html';
+        });
+    }
 
-        // Modificar la barra de navegación para mostrar su sesión
-        if (navbar) {
-            if (loginLink) loginLink.remove();
-            if (registroNav) registroNav.remove();
+    // 1. OBTENER DATOS DE FIDELIZACIÓN REALES (Módulo 4)
+    fetch(`http://localhost:3000/api/usuario/fidelizacion?email=${encodeURIComponent(email)}`)
+        .then(res => res.json())
+        .then(data => {
+            if (data) {
+                if(data.nivel_vip) document.querySelector('.club-card span[style*="background"]').textContent = data.nivel_vip.toUpperCase();
+                if(data.puntos_acumulados !== undefined) document.querySelector('.club-card div span[style*="font-size: 1.6em"]').innerHTML = `${data.puntos_acumulados} <span style="font-size: 0.6em;">pts</span>`;
+                if(data.saldo_monedero !== undefined) document.querySelector('.monedero-card span[style*="color: #2ecc71"]').textContent = `S/. ${parseFloat(data.saldo_monedero).toFixed(2)}`;
+            }
+        })
+        .catch(err => console.error('Error al cargar datos de fidelización:', err));
 
-            navbar.innerHTML += `
-                <span class="user-greeting" style="color: #e50914; font-weight: bold; margin-left: 15px;">
-                    👤 Hola, ${nombreGuardado}
-                </span>
-                <a href="#" id="logout-btn" class="nav-link" style="margin-left: 10px; font-size: 0.9em; opacity: 0.7;">
-                    (Salir)
-                </a>
-            `;
+    // 2. CARGAR RESERVAS Y TRIGGER DE PEDIDO A BUTACA (Módulo 5)
+    const tables = document.querySelectorAll('.profile-data-box .data-table tbody');
+    const reservasTbody = tables[0];
+    const promosTbody = tables[1];
 
-            document.getElementById('logout-btn').addEventListener('click', (e) => {
-                e.preventDefault();
-                localStorage.removeItem('nombreUsuario');
-                window.location.href = 'index.html';
-            });
-        }
+    fetch(`http://localhost:3000/api/mis-reservas?email=${encodeURIComponent(email)}`)
+        .then(r => r.json())
+        .then(data => {
+            if (data && data.reservas) {
+                reservasTbody.innerHTML = '';
+                if (data.reservas.length === 0) {
+                    reservasTbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#aaa;">No tienes reservas confirmadas.</td></tr>';
+                    return;
+                }
+                data.reservas.forEach(rsv => {
+                    const tr = document.createElement('tr');
+                    
+                    // Si la sala contiene la palabra VIP, mandamos el ID de la reserva a la dulcería para el pedido in-seat
+                    const esSalaVIP = rsv.sala.nombre.toUpperCase().includes('VIP');
+                    const columnaServicio = esSalaVIP 
+                        ? `<td><a href="dulceria.html?pedidoButaca=${rsv.id_reserva}" class="btn-vip-service">🛎️ Pedir a Butaca</a></td>`
+                        : `<td><span style="color:#555; font-size:0.85em;">No disponible</span></td>`;
 
-        // Cargar reservas y promociones del usuario
-        const email = localStorage.getItem('emailUsuario');
-        if (email) {
-            const tables = document.querySelectorAll('.profile-data-box .data-table tbody');
-            const reservasTbody = tables[0];
-            const promosTbody = tables[1];
+                    tr.innerHTML = `
+                        <td>#${rsv.id_reserva}</td>
+                        <td>${rsv.pelicula.titulo}</td>
+                        <td>${rsv.cine.nombre}<br><small style="color:#aaa">${rsv.sala.nombre}</small></td>
+                        <td>${rsv.funcion.fecha} ${rsv.funcion.hora}</td>
+                        <td>${rsv.asientos.length ? rsv.asientos.join(', ') : 'Ninguno'}</td>
+                        ${columnaServicio}
+                    `;
+                    reservasTbody.appendChild(tr);
+                });
+            }
+        }).catch(err => console.error('Error cargando reservas:', err));
 
-            fetch(`http://localhost:3000/api/mis-reservas?email=${encodeURIComponent(email)}`)
-                .then(r => r.json())
-                .then(data => {
-                    if (data && data.reservas) {
-                        reservasTbody.innerHTML = '';
-                        if (data.reservas.length === 0) {
-                            reservasTbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#aaa;">No tienes reservas confirmadas.</td></tr>';
-                            return;
-                        }
-                        data.reservas.forEach(rsv => {
-                            const tr = document.createElement('tr');
-                            tr.innerHTML = `
-                                <td>#${rsv.id_reserva}</td>
-                                <td>${rsv.pelicula.titulo}</td>
-                                <td>${rsv.cine.nombre}<br><small style="color:#aaa">${rsv.sala.nombre}</small></td>
-                                <td>${rsv.funcion.fecha} ${rsv.funcion.hora}</td>
-                                <td>${rsv.asientos.length ? rsv.asientos.join(', ') : 'Ninguno'}</td>
-                            `;
-                            reservasTbody.appendChild(tr);
-                        });
-                    }
-                }).catch(err => console.error('Error cargando reservas:', err));
-
-            fetch(`http://localhost:3000/api/promociones-usuario?email=${encodeURIComponent(email)}`)
-                .then(r => r.json())
-                .then(data => {
-                    if (data && data.promociones) {
-                        promosTbody.innerHTML = '';
-                        data.promociones.forEach(p => {
-                            const tr = document.createElement('tr');
-                            tr.innerHTML = `
-                                <td>${p.nombre}</td>
-                                <td>${p.descripcion}</td>
-                                <td>${p.descuento}</td>
-                            `;
-                            promosTbody.appendChild(tr);
-                        });
-                    }
-                }).catch(err => console.error('Error cargando promociones:', err));
-        }
-    });
-    </script>
+    // Cargar promociones asignadas
+    fetch(`http://localhost:3000/api/promociones-usuario?email=${encodeURIComponent(email)}`)
+        .then(r => r.json())
+        .then(data => {
+            if (data && data.promociones) {
+                promosTbody.innerHTML = '';
+                if (data.promociones.length === 0) {
+                    promosTbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#aaa;">No tienes cupones vigentes.</td></tr>';
+                    return;
+                }
+                data.promociones.forEach(p => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${p.nombre}</td>
+                        <td>${p.descripcion}</td>
+                        <td>${p.descuento}</td>
+                    `;
+                    promosTbody.appendChild(tr);
+                });
+            }
+        }).catch(err => console.error('Error cargando promociones:', err));
+});
+</script>
 </body>
 </html>

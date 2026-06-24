@@ -72,41 +72,7 @@
                 alert('No se pudo conectar con el servidor de Node.js. Verifica que la terminal siga abierta.');
             }
         });
-        // RUTA LOGIN ACAAA 
-        // RUTA: Iniciar Sesión (POST)
-app.post('/api/login', (req, res) => {
-    const { email, password } = req.body;
-
-    if (!email || !password) {
-        return res.status(400).json({ error: 'Todos los campos son obligatorios.' });
-    }
-
-    // Buscar al usuario por correo electrónico
-    const sql = `SELECT * FROM usuarios WHERE email = ?`;
-    db.query(sql, [email], async (err, results) => {
-        if (err) return res.status(500).json({ error: 'Error en la base de datos.' });
-        
-        // Si no encuentra el correo
-        if (results.length === 0) {
-            return res.status(400).json({ error: 'El correo electrónico no existe.' });
-        }
-
-        const usuario = results[0];
-
-        // Comparar la contraseña ingresada con la encriptada en MariaDB
-        const coincide = await bcrypt.compare(password, usuario.password);
-        if (!coincide) {
-            return res.status(400).json({ error: 'Contraseña incorrecta.' });
-        }
-
-        // Si todo coincide, responder con el nombre del usuario
-        res.status(200).json({ 
-            message: 'Inicio de sesión exitoso',
-            nombreUsuario: usuario.nombre 
-        });
-    });
-});
-
+        // Nota: Las rutas del servidor (Express) no deben incluirse en archivos HTML cliente.
     </script>
 </body>
 </html>

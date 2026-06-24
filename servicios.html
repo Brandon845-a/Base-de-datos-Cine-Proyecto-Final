@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineCerca - Servicios Especiales</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .servicios-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .modulo-box {
+            background-color: #181818;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            color: #fff;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #aaa;
+            font-size: 0.9em;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            background: #222;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .merch-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .merch-card {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 6px;
+            padding: 15px;
+            text-align: center;
+        }
+        .merch-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo"><span>🍿</span>CineCerca</a>
+        <nav id="navbar-links">
+            <a href="index.html" class="nav-link">Cartelera</a>
+            <a href="dulceria.html" class="nav-link">Dulcería</a>
+            <a href="servicios.html" class="nav-link active">Eventos & Merch</a>
+            <a href="perfil.html" class="nav-link" id="perfil-nav" style="display: none;">Mi Perfil</a>
+        </nav>
+    </header>
+
+    <main class="servicios-container">
+        
+        <section class="modulo-box">
+            <h2 style="color: #e50914; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 10px; margin-bottom: 20px;">🎭 Renta de Salas para Eventos</h2>
+            <p style="color: #aaa; font-size: 0.9em; margin-bottom: 20px;">Organiza cumpleaños, conferencias corporativas o proyecciones privadas en nuestras salas con soporte técnico incluido.</p>
+            
+            <form id="form-renta">
+                <div class="form-group">
+                    <label for="tipo-evento">Tipo de Evento</label>
+                    <select id="tipo-evento" required>
+                        <option value="1">Cumpleaños (S/. 350.00 base)</option>
+                        <option value="2">Corporativo / Presentación (S/. 600.00 base)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="fecha-evento">Fecha Solicitada</label>
+                    <input type="date" id="fecha-evento" required>
+                </div>
+                <div class="form-group">
+                    <label>Servicios Adicionales Requeridos</label>
+                    <div style="display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 5px; font-size: 0.9em;">
+                        <label style="color:#fff;"><input type="checkbox" value="100" class="extra-servicio"> Catering de Dulcería Grupal (+S/. 100)</label>
+                        <label style="color:#fff;"><input type="checkbox" value="50" class="extra-servicio"> Uso de Micrófonos y Audio (+S/. 50)</label>
+                    </div>
+                </div>
+                <button type="submit" class="btn-comprar" style="width: 100%; border: none; margin-top: 15px; cursor: pointer;">Enviar Solicitud de Reserva</button>
+            </form>
+        </section>
+
+        <section class="modulo-box">
+            <h2 style="color: #e50914; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 10px; margin-bottom: 20px;">🤖 Souvenirs & Merchandising</h2>
+            <p style="color: #aaa; font-size: 0.9em;">¡Colecciona los artículos oficiales de tus estrenos favoritos antes de que se agoten!</p>
+            
+            <div class="merch-grid">
+                <div class="merch-card">
+                    <div class="merch-icon">🥤</div>
+                    <h3 style="font-size: 1em; margin: 5px 0;">Vaso Coleccionable 3D</h3>
+                    <p style="color: #aaa; font-size: 0.85em; margin-bottom: 10px;">Edición Limitada Acción</p>
+                    <span style="color: #ffcc00; font-weight: bold; display: block; margin-bottom: 10px;">S/. 25.00</span>
+                    <button class="btn-comprar" onclick="comprarMerch('Vaso Coleccionable 3D')" style="width:100%; padding: 6px; font-size:0.85em; border:none; cursor:pointer;">Comprar</button>
+                </div>
+
+                <div class="merch-card">
+                    <div class="merch-icon">🍿</div>
+                    <h3 style="font-size: 1em; margin: 5px 0;">Palomera Metalizada</h3>
+                    <p style="color: #aaa; font-size: 0.85em; margin-bottom: 10px;">Diseño Sci-Fi Espacio</p>
+                    <span style="color: #ffcc00; font-weight: bold; display: block; margin-bottom: 10px;">S/. 45.00</span>
+                    <button class="btn-comprar" onclick="comprarMerch('Palomera Metalizada')" style="width:100%; padding: 6px; font-size:0.85em; border:none; cursor:pointer;">Comprar</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <form id="form-renta">
+    <div class="form-group">
+        <label for="tipo-evento">Tipo de Evento</label>
+        <select id="tipo-evento" required>
+            <option value="1">Cumpleaños Infantil</option>
+            <option value="2">Conferencia Corporativa / Presentación</option>
+            <option value="3">Proyección Privada / Estreno Especial</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="id-sala">Seleccione la Sala</label>
+        <select id="id-sala" required>
+            <option value="1">Sala 1 Premium (Complejo Centro)</option>
+            <option value="2">Sala VIP Magna (Complejo Mall Plaza)</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="fecha-evento">Fecha Solicitada</label>
+        <input type="date" id="fecha-evento" required>
+    </div>
+    <div class="form-group">
+        <label for="duracion-horas">Duración estimada (Horas)</label>
+        <input type="number" id="duracion-horas" min="2" max="6" value="3" required>
+    </div>
+    <div class="form-group">
+        <label for="observaciones">Notas o Requerimientos Especiales</label>
+        <textarea id="observaciones" rows="2" placeholder="Ej: Catering extra, micrófonos inalambricos..."></textarea>
+    </div>
+    <button type="submit" class="btn-comprar" style="width: 100%; border: none; margin-top: 15px; cursor: pointer;">Enviar Solicitud de Reserva</button>
+</form>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const nombreGuardado = localStorage.getItem('nombreUsuario');
+    const emailUsuario = localStorage.getItem('emailUsuario');
+    const perfilNav = document.getElementById('perfil-nav');
+    
+    if (nombreGuardado && perfilNav) {
+        perfilNav.style.display = 'inline-block';
+    }
+
+    // FORMULARIO A: PROGRAMA ECO-CINE
+    document.getElementById('form-reciclaje').addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        if (!emailUsuario) {
+            alert('Debe iniciar sesión para acumular Eco-Puntos en su cuenta.');
+            return;
+        }
+
+        const payload = {
+            email: emailUsuario,
+            cantidad_envases: Number(document.getElementById('cantidad-botellas').value) || 0
+        };
+
+        // URL Ajustada al puerto 3000 local
+        fetch('http://localhost:3000/api/soporte/eco-cine', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        })
+        .then(res => res.json())
+        .then(data => {
+            alert(data.message || data.error);
+            if(!data.error) e.target.reset();
+        })
+        .catch(err => {
+            console.error(err);
+            alert('Error enviando la transacción verde.');
+        });
+    });
+
+    // FORMULARIO B: BUZÓN DE EXPERIENCIA
+    document.getElementById('form-buzon').addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const payload = {
+            email: emailUsuario || null,
+            tipo_reporte: document.getElementById('tipo-ticket').value,
+            comentario: document.getElementById('mensaje-ticket').value
+        };
+
+        // URL Ajustada al endpoint completo del backend
+        fetch('http://localhost:3000/api/soporte/buzon', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        })
+        .then(res => res.json())
+        .then(data => {
+            alert(data.message || data.error);
+            if(!data.error) e.target.reset();
+        })
+        .catch(err => {
+            console.error(err);
+            alert('Error al registrar mensaje en el buzón.');
+        });
+    });
+});
+</script>
+</body>
+</html>

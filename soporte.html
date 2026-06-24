@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineCerca - Contacto y Eco-Cine</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .soporte-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .modulo-box {
+            background-color: #181818;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            color: #fff;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #aaa;
+            font-size: 0.9em;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            background: #222;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .eco-status {
+            background: #1b5e20;
+            color: #fff;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 5px solid #4caf50;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo"><span>🍿</span>CineCerca</a>
+        <nav id="navbar-links">
+            <a href="index.html" class="nav-link">Cartelera</a>
+            <a href="dulceria.html" class="nav-link">Dulcería</a>
+            <a href="servicios.html" class="nav-link">Eventos & Merch</a>
+            <a href="soporte.html" class="nav-link active">Contacto & Eco</a>
+            <a href="perfil.html" class="nav-link" id="perfil-nav" style="display: none;">Mi Perfil</a>
+        </nav>
+    </header>
+
+    <main class="soporte-container">
+        
+        <section class="modulo-box">
+            <h2 style="color: #4caf50; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 10px; margin-bottom: 20px;">🌿 Programa Eco-Cine</h2>
+            
+            <div class="eco-status">
+                <strong>¡Recicla y Gana!</strong> Trae tus envases plásticos o de cartón de dulcería a nuestros módulos y acumula Eco-Puntos para canjear por entradas gratis.
+            </div>
+
+            <form id="form-reciclaje">
+                <div class="form-group">
+                    <label for="centro-reciclaje">Selecciona el Cine / Punto de Entrega</label>
+                    <select id="centro-reciclaje" required>
+                        <option value="1">Centro de Reciclaje - Complejo Centro</option>
+                        <option value="2">Centro de Reciclaje - Mall Plaza</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="cantidad-botellas">Cantidad de Envases a Validar</label>
+                    <input type="number" id="cantidad-botellas" min="1" placeholder="Ej: 5" required>
+                </div>
+                <button type="submit" class="btn-comprar" style="width: 100%; border: none; background-color: #4caf50; cursor: pointer;">Registrar Eco-Puntos</button>
+            </form>
+        </section>
+
+        <section class="modulo-box">
+            <h2 style="color: #e50914; margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 10px; margin-bottom: 20px;">📩 Buzón de Experiencia</h2>
+            
+            <form id="form-buzon">
+                <div class="form-group">
+                    <label for="tipo-ticket">Tipo de Mensaje</label>
+                    <select id="tipo-ticket" required>
+                        <option value="Sugerencia">Sugerencia</option>
+                        <option value="Reclamo">Reclamo / Queja</option>
+                        <option value="Felicitación">Felicitación al Personal</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="mensaje-ticket">Detalles de tu Experiencia</label>
+                    <textarea id="mensaje-ticket" rows="4" placeholder="Escribe aquí tus comentarios..." required></textarea>
+                </div>
+                <button type="submit" class="btn-comprar" style="width: 100%; border: none; cursor: pointer;">Enviar Mensaje</button>
+            </form>
+        </section>
+
+    </main>
+
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    const nombreGuardado = localStorage.getItem('nombreUsuario');
+    const emailUsuario = localStorage.getItem('emailUsuario');
+    const perfilNav = document.getElementById('perfil-nav');
+    
+    if (nombreGuardado && perfilNav) {
+        perfilNav.style.display = 'inline-block';
+    }
+
+    // FORMULARIO A: PROGRAMA ECO-CINE (transacciones_eco_puntos)
+    document.getElementById('form-reciclaje').addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        if (!emailUsuario) {
+            alert('Debe iniciar sesión para acumular Eco-Puntos en su cuenta.');
+            return;
+        }
+
+        const payload = {
+            email: emailUsuario,
+            id_centro_reciclaje: null,
+            cantidad_envases: Number(document.getElementById('cantidad-botellas').value) || 0
+        };
+
+        fetch('/api/registrar-reciclaje', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        })
+        .then(res => res.json())
+        .then(data => {
+            alert(data.message || ('Puntos: ' + (data.puntos || 0)) );
+            if(!data.error) e.target.reset();
+        })
+        .catch(err => {
+            console.error(err);
+            alert('Error enviando la transacción verde. Intenta de nuevo más tarde.');
+        });
+    });
+
+    // FORMULARIO B: BUZÓN DE EXPERIENCIA (buzon_experiencia_cliente)
+    document.getElementById('form-buzon').addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const payload = {
+            email: emailUsuario || null, // Puede enviarse de forma anónima si no está logueado
+            id_cine: null,
+            tipo_reporte: document.getElementById('tipo-ticket').value,
+            comentario: document.getElementById('mensaje-ticket').value
+        };
+
+        // Dentro de soporte.html -> form-buzon
+        fetch('http://localhost:3000/api/soporte/buzon', { // <-- Revisa que tenga el http://localhost:3000
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        })
+        .then(res => res.json())
+        .then(data => {
+            alert(data.message || data.error);
+            if(!data.error) e.target.reset();
+        })
+        .catch(err => {
+            console.error(err);
+            alert('Error al registrar mensaje en el buzón.');
+        });
+    });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineCerca - Dulcería</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo"><span>🍿</span>CineCerca</a>
+        <nav id="navbar-links">
+            <a href="index.html" class="nav-link">Cartelera</a>
+            <a href="dulceria.html" class="nav-link active">Dulcería</a>
+            <a href="perfil.html" class="nav-link" id="perfil-nav" style="display: none;">Mi Perfil</a>
+        </nav>
+    </header>
+
+    <main style="max-width: 1200px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: 2fr 1fr; gap: 30px;">
+        
+        <section class="productos-seccion">
+            <h2 style="color: #fff; margin-bottom: 20px;">🍿 Combos Destacados</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                
+                <article class="pelicula-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div class="poster-container" style="height: 180px; background: #222; display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+                        🥤🍿🍿
+                    </div>
+                    <div class="pelicula-info">
+                        <h3 class="pelicula-titulo">Combo Pareja</h3>
+                        <p class="pelicula-detalles" style="font-size: 0.85em; min-height: 40px;">1 Palomitas Gigantes + 2 Refrescos Medianos + 1 Dulce.</p>
+                        <p style="color: #e50914; font-weight: bold; margin: 10px 0; font-size: 1.2em;">S/. 35.00</p>
+                        <button class="btn-comprar" onclick="agregarAlCarrito(1, 'Combo Pareja', 35.00, 'combo')" style="width:100%; border:none; cursor:pointer;">Agregar al Carrito</button>
+                    </div>
+                </article>
+
+                <article class="pelicula-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div class="poster-container" style="height: 180px; background: #222; display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+                        🍔🥤
+                    </div>
+                    <div class="pelicula-info">
+                        <h3 class="pelicula-titulo">Combo Hot Dog</h3>
+                        <p class="pelicula-detalles" style="font-size: 0.85em; min-height: 40px;">1 Hot Dog Grande + 1 Refresco Mediano.</p>
+                        <p style="color: #e50914; font-weight: bold; margin: 10px 0; font-size: 1.2em;">S/. 18.50</p>
+                        <button class="btn-comprar" onclick="agregarAlCarrito(2, 'Combo Hot Dog', 18.50, 'combo')" style="width:100%; border:none; cursor:pointer;">Agregar al Carrito</button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <aside style="background: #181818; padding: 20px; border-radius: 8px; color: #fff; height: fit-content; border: 1px solid #282828;">
+            <h3 style="border-bottom: 2px solid #e50914; padding-bottom: 10px; margin-bottom: 15px;">🛒 Tu Pedido</h3>
+            <ul id="lista-carrito" style="list-style: none; padding: 0; margin-bottom: 20px; font-size: 0.9em;">
+                <li id="carrito-vacio" style="color: #aaa; text-align: center; padding: 20px 0;">No has agregado ningún snack aún.</li>
+            </ul>
+            <div style="display: flex; justify-content: space-between; font-weight: bold; margin-top: 15px; border-top: 1px solid #333; padding-top: 15px;">
+                <span>Total:</span>
+                <span id="total-precio" style="color: #e50914;">S/. 0.00</span>
+            </div>
+            <button class="btn-comprar" id="btn-pagar" onclick="procesarPago()" style="width: 100%; margin-top: 20px; border: none; opacity: 0.5; cursor: not-allowed;" disabled>Proceder al Pago</button>
+        </aside>
+
+    </main>
+
+    <script>
+        let carrito = [];
+        let total = 0;
+
+        // ACTUALIZADO: Ahora recibe la id y el tipo (combo/producto) de la base de datos
+        function agregarAlCarrito(id, nombre, precio, tipo) {
+            const itemExistente = carrito.find(item => item.id === id && item.tipo === tipo);
+            if (itemExistente) {
+                itemExistente.cantidad++;
+            } else {
+                carrito.push({ id, nombre, precio, tipo, cantidad: 1 });
+            }
+            actualizarInterfazCarrito();
+        }
+
+        function actualizarInterfazCarrito() {
+            const lista = document.getElementById('lista-carrito');
+            const totalTxt = document.getElementById('total-precio');
+            const btnPagar = document.getElementById('btn-pagar');
+            
+            lista.innerHTML = "";
+            total = 0;
+
+            if(carrito.length === 0) {
+                lista.innerHTML = `<li id="carrito-vacio" style="color: #aaa; text-align: center; padding: 20px 0;">No has agregado ningún snack aún.</li>`;
+                btnPagar.disabled = true;
+                btnPagar.style.opacity = "0.5";
+                btnPagar.style.cursor = "not-allowed";
+            } else {
+                carrito.forEach(item => {
+                    total += (item.precio * item.cantidad);
+                    lista.innerHTML += `
+                        <li style="display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #222; padding-bottom: 5px;">
+                            <span>${item.nombre} (x${item.cantidad})</span>
+                            <span>S/. ${(item.precio * item.cantidad).toFixed(2)}</span>
+                        </li>
+                    `;
+                });
+                btnPagar.disabled = false;
+                btnPagar.style.opacity = "1";
+                btnPagar.style.cursor = "pointer";
+            }
+            totalTxt.innerText = `S/. ${total.toFixed(2)}`;
+        }
+
+        // ====================================================================
+        // NUEVA FUNCIÓN: Conexión asíncrona real con tu backend de MariaDB
+        // ====================================================================
+        function procesarPago() {
+            const emailUsuario = localStorage.getItem('emailUsuario');
+
+            if (!emailUsuario) {
+                alert('Debes iniciar sesión para realizar una compra en la dulcería.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const payload = {
+                email: emailUsuario,
+                total: total,
+                metodo_pago: 'Tarjeta', // Valor por defecto
+                items: carrito // Envía las propiedades id, tipo, cantidad y precio al mapear la orden
+            };
+
+            fetch('http://localhost:3000/api/dulceria/comprar', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(res => {
+                if (!res.ok) {
+                    return res.json().then(err => { throw new Error(err.error || 'Error desconocido') });
+                }
+                return res.json();
+            })
+            .then(data => {
+                alert('🍿 ' + data.message);
+                carrito = []; // Limpiamos el carrito local
+                actualizarInterfazCarrito();
+            })
+            .catch(err => {
+                console.error(err);
+                alert('Hubo un inconveniente al procesar el pedido: ' + err.message);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const nombreGuardado = localStorage.getItem('nombreUsuario');
+            const perfilNav = document.getElementById('perfil-nav');
+            if (nombreGuardado && perfilNav) {
+                perfilNav.style.display = 'inline-block';
+            }
+        });
+    </script>
+</body>
+</html>
